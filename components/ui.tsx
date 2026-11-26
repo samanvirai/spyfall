@@ -46,7 +46,7 @@ export function PillButton({
   return (
     <button
       {...props}
-      className={`flex h-14 w-full items-center justify-center rounded-full px-5 text-[17px] font-extrabold tracking-tight transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100 ${TONES[tone]} ${className}`}
+      className={`flex min-h-14 w-full items-center justify-center rounded-full px-5 text-center text-[17px] font-extrabold leading-tight tracking-tight transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100 ${TONES[tone]} ${className}`}
     >
       {children}
     </button>

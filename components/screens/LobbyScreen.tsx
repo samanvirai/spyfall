@@ -2,6 +2,7 @@
 
 import { type ReactNode } from "react";
 import { MAX_TIMER, MIN_TIMER } from "@/lib/constants";
+import { PACKS, packOrClassic, type PackId } from "@/lib/locations";
 import type { RoomView } from "@/lib/types";
 import { Background } from "../Background";
 import { SpyMascot } from "../SpyMascot";
@@ -14,6 +15,7 @@ export function LobbyScreen({
   onLeave,
   onTimer,
   onSpies,
+  onPack,
   onStart,
   onCopy,
 }: {
@@ -23,12 +25,14 @@ export function LobbyScreen({
   onLeave: () => void;
   onTimer: (minutes: number) => void;
   onSpies: (count: number) => void;
+  onPack: (packId: PackId) => void;
   onStart: () => void;
   onCopy: (message: string) => void;
 }) {
   const link = `${window.location.origin}/?code=${view.code}`;
   const host = view.players.find((player) => player.isHost);
   const canStart = view.players.length >= 3 && view.players.length - view.spyCount >= 2;
+  const pack = packOrClassic(view.packId);
 
   async function copy(value: string, message: string) {
     try {
@@ -144,7 +148,42 @@ export function LobbyScreen({
               )}
             </SettingRow>
             <SettingRow label="Locations">
-              <span className="rounded-full bg-[#D7F6E8] px-3 py-1 text-[14px] font-extrabold text-[#14966A]">Classic</span>
+              {view.youAreHost ? (
+                <div
+                  className="flex rounded-full bg-[#F6F1EC] p-1"
+                  role="group"
+                  aria-label="Location pack"
+                  data-testid="pack-picker"
+                >
+                  {PACKS.map((option) => {
+                    const selected = option.id === pack.id;
+                    return (
+                      <button
+                        key={option.id}
+                        type="button"
+                        data-testid={`pack-${option.id}`}
+                        aria-pressed={selected}
+                        disabled={busy}
+                        onClick={() => {
+                          if (!selected) onPack(option.id);
+                        }}
+                        className={`h-8 rounded-full px-2.5 text-[13px] font-extrabold ${
+                          selected ? "bg-[#D7F6E8] text-[#14966A]" : "text-[#9A8E84]"
+                        }`}
+                      >
+                        {option.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <span
+                  className="rounded-full bg-[#D7F6E8] px-3 py-1 text-[14px] font-extrabold text-[#14966A]"
+                  data-testid="pack-value"
+                >
+                  {pack.name}
+                </span>
+              )}
             </SettingRow>
             <SettingRow label="Spies">
               {view.youAreHost ? (
@@ -195,7 +234,7 @@ export function LobbyScreen({
 
 function SettingRow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex h-[52px] items-center justify-between gap-3 border-b border-[#F3EBE3] px-4 last:border-b-0">
+    <div className="flex min-h-[52px] items-center justify-between gap-3 border-b border-[#F3EBE3] px-4 py-1.5 last:border-b-0">
       <span className="font-bold text-[#1C1612]">{label}</span>
       {children}
     </div>

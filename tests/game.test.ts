@@ -8,7 +8,7 @@ import {
   makeCode,
   toView,
 } from "../lib/game";
-import { LOCATIONS } from "../lib/locations";
+import { LOCATIONS, NEW_YORK, locationsForPack } from "../lib/locations";
 import { createRoomRecord, getRoom, resetMemoryStore, updateRoom } from "../lib/store";
 import type { Room, RoomView } from "../lib/types";
 
@@ -38,8 +38,92 @@ describe("rooms", () => {
   beforeEach(() => resetMemoryStore());
 
   it("keeps the classic pack fixed", () => {
-    assert.ok(LOCATIONS.length >= 20);
+    assert.equal(LOCATIONS.length, 20);
     assert.equal(LOCATIONS.find((location) => location.name === "Beach")?.roles.includes("Lifeguard"), true);
+    assert.equal(locationsForPack("classic").length, 20);
+  });
+
+  it("keeps the New York pack hardcoded, with roles", () => {
+    assert.deepEqual(
+      NEW_YORK.map((location) => location.name),
+      [
+        "Central Park Boathouse",
+        "Times Square",
+        "Grand Central Terminal",
+        "The Met",
+        "MoMA",
+        "Statue of Liberty Ferry",
+        "Brooklyn Bridge",
+        "Coney Island Boardwalk",
+        "Yankee Stadium",
+        "Madison Square Garden",
+        "Broadway Theater",
+        "Katz's Deli",
+        "Corner Bodega",
+        "Halal Cart",
+        "Dollar Pizza Slice Shop",
+        "Rooftop Bar",
+        "L Train",
+        "Staten Island Ferry",
+        "Yellow Cab",
+        "The High Line",
+        "Chelsea Market",
+        "Smorgasburg",
+        "Washington Square Park",
+        "Rockefeller Center Ice Rink",
+        "Bryant Park Winter Village",
+        "Trader Joe's Union Square",
+        "Equinox",
+        "NYU Library",
+        "Wall Street Trading Floor",
+        "Studio Walk-Up Apartment",
+      ],
+    );
+    const ids = new Set<string>();
+    for (const location of [...LOCATIONS, ...NEW_YORK]) {
+      assert.equal(ids.has(location.id), false);
+      ids.add(location.id);
+      assert.ok(location.roles.length >= 4);
+      assert.ok(location.roles.every((role) => role.trim().length > 0));
+    }
+  });
+
+  it("lets the host pick New York, then deals and guesses only that pack", () => {
+    const made = syncRoom(["Sam", "Cyrus", "Alex", "Maya"]);
+    const lobby = toView(made.room, made.ids[2], NOW);
+    assert.equal(lobby.packId, "classic");
+    assert.throws(() => applyAction(made.room, made.ids[1], { type: "setPack", packId: "new-york" }, NOW));
+    assert.throws(() => applyAction(made.room, made.ids[0], { type: "setPack", packId: "paris" }, NOW));
+    let room = applyAction(made.room, made.ids[0], { type: "setPack", packId: "new-york" }, NOW) as Room;
+    assert.equal(toView(room, made.ids[3], NOW).packId, "new-york");
+    const same = applyAction(room, made.ids[0], { type: "setPack", packId: "new-york" }, NOW) as Room;
+    assert.equal(same.version, room.version);
+    const nyIds = new Set(locationsForPack("new-york").map((location) => location.id));
+    for (let round = 0; round < 8; round++) {
+      room = applyAction(room, made.ids[0], { type: "start" }, NOW + round) as Room;
+      assert.equal(room.packId, "new-york");
+      assert.ok(nyIds.has(room.locationId!));
+      assert.equal(LOCATIONS.some((location) => location.id === room.locationId), false);
+      const innocent = room.players.find((player) => !player.isSpy)!;
+      const dealt = NEW_YORK.find((location) => location.id === room.locationId)!;
+      assert.ok(dealt.roles.includes(innocent.role!));
+      const spy = room.players.find((player) => player.isSpy)!;
+      assert.throws(() => applyAction(room, spy.id, { type: "guess", locationId: "beach" }, NOW + round));
+      const wrongId = NEW_YORK.find((location) => location.id !== room.locationId)!.id;
+      const missed = applyAction(room, spy.id, { type: "guess", locationId: wrongId }, NOW + round) as Room;
+      assert.equal(missed.result?.reason, "spy_guess_wrong");
+      const named = applyAction(room, spy.id, { type: "guess", locationId: room.locationId! }, NOW + round) as Room;
+      assert.equal(named.result?.reason, "spy_guess_correct");
+      assert.equal(named.result?.guessLocationName, dealt.name);
+      room = applyAction(named, made.ids[1], { type: "playAgain" }, NOW + round) as Room;
+      assert.equal(room.phase, "lobby");
+      assert.equal(room.packId, "new-york");
+      assert.equal(toView(room, made.ids[2], NOW).packId, "new-york");
+    }
+    room = applyAction(room, made.ids[0], { type: "start" }, NOW) as Room;
+    assert.throws(() => applyAction(room, made.ids[0], { type: "setPack", packId: "classic" }, NOW));
+    assert.equal(room.phase, "playing");
+    assert.equal(room.packId, "new-york");
   });
 
   it("makes unambiguous 4-character codes", () => {

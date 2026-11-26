@@ -190,6 +190,288 @@ function Icon({ id }: { id: string }) {
           <circle cx="40" cy="34" r="2" fill="#E6B325" />
         </>
       );
+    case "central-park-boathouse":
+      return (
+        <>
+          <path d="M6 32c6-10 30-10 36 0" fill="#7AD7C2" />
+          <path d="M14 32c4 5 16 5 20 0" fill="#E6B325" />
+          <path d="M20 32v-8h8v8" fill="#FF8A5C" />
+          <path d="M23 24h2v-6" stroke="#8A5A2A" strokeWidth="2" />
+          <circle cx="36" cy="16" r="5" fill="#2EBF9A" />
+          <path d="M36 21c-2 3-2 5 0 7" stroke="#1AA88A" strokeWidth="2" fill="none" />
+        </>
+      );
+    case "times-square":
+      return (
+        <>
+          <rect x="8" y="8" width="14" height="18" rx="2" fill="#FF5A36" />
+          <rect x="26" y="12" width="14" height="14" rx="2" fill="#F6C445" />
+          <rect x="14" y="28" width="20" height="12" rx="2" fill="#5146C8" />
+          <path d="M12 14h6M30 17h6M18 33h12" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+        </>
+      );
+    case "grand-central-terminal":
+      return (
+        <>
+          <path d="M8 40V22l16-12 16 12v18z" fill="#E6B325" />
+          <circle cx="24" cy="24" r="6" fill="#FFF6EF" />
+          <path d="M24 20v4l3 2" stroke="#1C1612" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M16 40v-8h16v8" fill="#3A7BD5" />
+        </>
+      );
+    case "the-met":
+      return (
+        <>
+          <path d="M6 18h36v6H6z" fill="#E6B325" />
+          <path d="M10 24h4v16h-4zM20 24h4v16h-4zM30 24h4v16h-4z" fill="#F0D36A" />
+          <path d="M6 40h36v4H6z" fill="#E6B325" />
+          <path d="M18 12h12l2 6H16z" fill="#FF5A36" />
+        </>
+      );
+    case "moma":
+      return (
+        <>
+          <rect x="8" y="10" width="32" height="28" rx="3" fill="#FFF6EF" stroke="#1C1612" strokeWidth="2" />
+          <rect x="14" y="16" width="10" height="14" fill="#FF5A36" />
+          <circle cx="32" cy="22" r="5" fill="#F6C445" />
+          <path d="M28 32h10" stroke="#5146C8" strokeWidth="3" strokeLinecap="round" />
+        </>
+      );
+    case "statue-of-liberty-ferry":
+      return (
+        <>
+          <path d="M8 30h32l-4 8H12z" fill="#3A7BD5" />
+          <path d="M14 30V22h20v8" fill="#7EB6F0" />
+          <path d="M30 8v10" stroke="#2EBF9A" strokeWidth="2.4" />
+          <path d="M30 8c4 2 6 4 6 6h-6" fill="#7AD7C2" />
+          <circle cx="30" cy="20" r="2" fill="#E6B325" />
+        </>
+      );
+    case "brooklyn-bridge":
+      return (
+        <>
+          <path d="M8 34h32" stroke="#8A5A2A" strokeWidth="3" />
+          <path d="M12 34V16h6v18M30 34V16h6v18" fill="#E6B325" />
+          <path d="M15 18c6 8 12 8 18 0" fill="none" stroke="#3A7BD5" strokeWidth="1.6" />
+          <path d="M15 22c6 6 12 6 18 0M15 26c6 4 12 4 18 0" stroke="#7EB6F0" strokeWidth="1.4" fill="none" />
+        </>
+      );
+    case "coney-island-boardwalk":
+      return (
+        <>
+          <circle cx="24" cy="18" r="10" fill="none" stroke="#FF5A36" strokeWidth="2.4" />
+          <path d="M24 8v20M14 18h20M16 12l16 12M32 12 16 24" stroke="#F6C445" strokeWidth="1.6" />
+          <path d="M6 36h36v4H6z" fill="#E6B325" />
+          <path d="M8 34h6M20 34h8M34 34h6" stroke="#8A5A2A" strokeWidth="2" strokeLinecap="round" />
+        </>
+      );
+    case "yankee-stadium":
+      return (
+        <>
+          <path d="M8 30c2-12 30-12 32 0" fill="#2EBF9A" />
+          <path d="M14 30c2-6 18-6 20 0" fill="#D7F6E8" />
+          <circle cx="24" cy="26" r="3" fill="#F6C445" />
+          <path d="M8 30h32v6H8z" fill="#1C1612" />
+        </>
+      );
+    case "madison-square-garden":
+      return (
+        <>
+          <ellipse cx="24" cy="30" rx="16" ry="8" fill="#5146C8" />
+          <circle cx="24" cy="22" r="8" fill="#FF5A36" />
+          <path d="M24 16v12M18 22h12" stroke="#fff" strokeWidth="2" />
+          <path d="M10 34h28" stroke="#E6B325" strokeWidth="3" strokeLinecap="round" />
+        </>
+      );
+    case "broadway-theater":
+      return (
+        <>
+          <path d="M8 14h32v8H8z" fill="#FF5A36" />
+          <path d="M12 18h4M20 18h8M32 18h4" stroke="#F6C445" strokeWidth="2" strokeLinecap="round" />
+          <path d="M14 26c4 6 16 6 20 0" fill="#5146C8" />
+          <path d="M18 26h12v10H18z" fill="#E4DCFB" />
+        </>
+      );
+    case "katzs-deli":
+      return (
+        <>
+          <path d="M10 20h28v8H10z" fill="#E6B325" />
+          <path d="M12 20c2-6 6-8 12-8s10 2 12 8" fill="#2EBF9A" />
+          <path d="M14 28h20v6H14z" fill="#FF8A5C" />
+          <path d="M18 16v-4M30 16v-4" stroke="#8A5A2A" strokeWidth="2" strokeLinecap="round" />
+        </>
+      );
+    case "corner-bodega":
+      return (
+        <>
+          <path d="M8 18h32v22H8z" fill="#F6C445" />
+          <path d="M8 18h32l-4-6H12z" fill="#FF5A36" />
+          <path d="M14 26h8v14h-8z" fill="#7EB6F0" />
+          <path d="M26 26h10v6H26zM26 34h10v6H26z" fill="#FFF6EF" />
+          <circle cx="34" cy="30" r="1.4" fill="#1C1612" />
+        </>
+      );
+    case "halal-cart":
+      return (
+        <>
+          <path d="M8 28h28v8H8z" fill="#E6B325" />
+          <path d="M12 28V16h20v12" fill="#FF5A36" />
+          <path d="M16 16c0-4 16-4 16 0" fill="#F6C445" />
+          <circle cx="14" cy="38" r="3" fill="#1C1612" />
+          <circle cx="32" cy="38" r="3" fill="#1C1612" />
+          <path d="M36 22h6" stroke="#8A5A2A" strokeWidth="2" strokeLinecap="round" />
+        </>
+      );
+    case "dollar-pizza-slice-shop":
+      return (
+        <>
+          <path d="M24 8 40 36H8z" fill="#F6C445" />
+          <path d="M24 14 34 34H14z" fill="#FF5A36" />
+          <circle cx="22" cy="24" r="2" fill="#2EBF9A" />
+          <circle cx="27" cy="28" r="1.6" fill="#E6B325" />
+          <circle cx="21" cy="30" r="1.5" fill="#C2412D" />
+        </>
+      );
+    case "rooftop-bar":
+      return (
+        <>
+          <path d="M6 28h8l4-10h12l4 10h8v6H6z" fill="#5146C8" />
+          <path d="M18 18V10h4v8" stroke="#7EB6F0" strokeWidth="2" />
+          <path d="M28 22h8l-2 8h-4z" fill="#F6C445" />
+          <path d="M30 22c2-4 6-4 6 0" fill="none" stroke="#FF5A36" strokeWidth="1.8" />
+        </>
+      );
+    case "l-train":
+      return (
+        <>
+          <rect x="6" y="16" width="36" height="16" rx="5" fill="#3A7BD5" />
+          <rect x="10" y="20" width="8" height="6" rx="1" fill="#E4F1FF" />
+          <rect x="20" y="20" width="8" height="6" rx="1" fill="#E4F1FF" />
+          <rect x="30" y="20" width="8" height="6" rx="1" fill="#E4F1FF" />
+          <circle cx="14" cy="34" r="2.5" fill="#1C1612" />
+          <circle cx="34" cy="34" r="2.5" fill="#1C1612" />
+          <path d="M6 40h36" stroke="#9A8E84" strokeWidth="2" />
+        </>
+      );
+    case "staten-island-ferry":
+      return (
+        <>
+          <path d="M6 30h36l-5 8H11z" fill="#FF5A36" />
+          <path d="M12 30V20h24v10" fill="#FFF6EF" />
+          <path d="M16 24h6v6h-6zM26 24h6v6h-6z" fill="#7EB6F0" />
+          <path d="M22 12h4v8h-4z" fill="#E6B325" />
+        </>
+      );
+    case "yellow-cab":
+      return (
+        <>
+          <path d="M8 26h32v8H8z" fill="#F6C445" />
+          <path d="M14 26l4-8h12l4 8" fill="#FF8A5C" />
+          <path d="M18 22h12" stroke="#7EB6F0" strokeWidth="3" />
+          <circle cx="14" cy="36" r="3" fill="#1C1612" />
+          <circle cx="34" cy="36" r="3" fill="#1C1612" />
+          <rect x="8" y="28" width="4" height="3" fill="#fff" />
+        </>
+      );
+    case "the-high-line":
+      return (
+        <>
+          <path d="M6 30h36v6H6z" fill="#8A5A2A" />
+          <path d="M10 30V22M24 30V18M38 30V22" stroke="#E6B325" strokeWidth="3" />
+          <circle cx="14" cy="18" r="4" fill="#2EBF9A" />
+          <circle cx="24" cy="14" r="5" fill="#1AA88A" />
+          <circle cx="34" cy="18" r="4" fill="#7AD7C2" />
+        </>
+      );
+    case "chelsea-market":
+      return (
+        <>
+          <path d="M8 18h32v22H8z" fill="#FF8A5C" />
+          <path d="M8 18 24 8l16 10" fill="#E6B325" />
+          <path d="M14 26h6v6h-6zM22 26h6v6h-6zM30 26h6v6h-6z" fill="#FFF6EF" />
+          <path d="M20 36h8v4h-8z" fill="#5146C8" />
+        </>
+      );
+    case "smorgasburg":
+      return (
+        <>
+          <path d="M8 28 18 14l10 14z" fill="#FF5A36" />
+          <path d="M20 30 30 16l10 14z" fill="#F6C445" />
+          <path d="M14 30 24 18l10 12z" fill="#2EBF9A" />
+          <path d="M6 32h36v4H6z" fill="#E6B325" />
+        </>
+      );
+    case "washington-square-park":
+      return (
+        <>
+          <path d="M10 34V20l14-10 14 10v14" fill="none" stroke="#E6B325" strokeWidth="3" />
+          <path d="M18 34V24h12v10" fill="#FFF6EF" />
+          <circle cx="24" cy="40" r="3" fill="#7EB6F0" />
+          <path d="M8 42h32" stroke="#2EBF9A" strokeWidth="2" />
+        </>
+      );
+    case "rockefeller-center-ice-rink":
+      return (
+        <>
+          <ellipse cx="24" cy="30" rx="16" ry="8" fill="#7EB6F0" />
+          <ellipse cx="24" cy="30" rx="10" ry="4" fill="#E4F1FF" />
+          <circle cx="24" cy="16" r="4" fill="#FF5A36" />
+          <path d="M24 20v8M18 24l6 4 8-6" stroke="#5146C8" strokeWidth="2" strokeLinecap="round" fill="none" />
+        </>
+      );
+    case "bryant-park-winter-village":
+      return (
+        <>
+          <path d="M8 30 16 16l8 14z" fill="#FF5A36" />
+          <path d="M22 32 30 18l8 14z" fill="#2EBF9A" />
+          <path d="M6 34h36" stroke="#E6B325" strokeWidth="3" />
+          <circle cx="24" cy="12" r="3" fill="#F6C445" />
+          <path d="M24 6v3M20 10h3M25 10h3" stroke="#F6C445" strokeWidth="1.6" strokeLinecap="round" />
+        </>
+      );
+    case "trader-joes-union-square":
+      return (
+        <>
+          <path d="M14 18h20l-2 20H16z" fill="#FF5A36" />
+          <path d="M18 18c0-6 12-6 12 0" fill="none" stroke="#E6B325" strokeWidth="2.4" />
+          <circle cx="24" cy="28" r="4" fill="#F6C445" />
+          <path d="M24 24c2 2 2 4 0 6" stroke="#2EBF9A" strokeWidth="1.6" fill="none" />
+        </>
+      );
+    case "equinox":
+      return (
+        <>
+          <path d="M8 22h8v4H8zM32 22h8v4h-8z" fill="#1C1612" />
+          <path d="M16 20h16v8H16z" fill="#5146C8" />
+          <path d="M20 18h8v12h-8z" fill="#7C6AE8" />
+          <path d="M14 24h20" stroke="#E4DCFB" strokeWidth="2" />
+        </>
+      );
+    case "nyu-library":
+      return (
+        <>
+          <path d="M8 14h14v24H8z" fill="#3A7BD5" />
+          <path d="M26 14h14v24H26z" fill="#7EB6F0" />
+          <path d="M10 20h10M10 26h10M28 20h10M28 26h10" stroke="#FFF6EF" strokeWidth="2" />
+          <path d="M22 12v28" stroke="#E6B325" strokeWidth="2" />
+        </>
+      );
+    case "wall-street-trading-floor":
+      return (
+        <>
+          <path d="M8 34h6V22h-6zM18 34h6V16h-6zM28 34h6V24h-6zM38 34h4V12h-4z" fill="#2EBF9A" />
+          <path d="M8 26l8-8 8 6 10-12" fill="none" stroke="#FF5A36" strokeWidth="2.2" strokeLinecap="round" />
+        </>
+      );
+    case "studio-walk-up-apartment":
+      return (
+        <>
+          <path d="M16 8h22v32H16z" fill="#FF8A5C" />
+          <path d="M20 14h6v6h-6zM30 14h6v6h-6zM20 24h6v6h-6zM30 24h6v6h-6z" fill="#FFF6EF" />
+          <path d="M8 40V28h8v12" fill="#E6B325" />
+          <path d="M10 32h4M10 36h4" stroke="#8A5A2A" strokeWidth="1.6" />
+        </>
+      );
     default:
       return <circle cx="24" cy="24" r="8" fill="#FF5A36" />;
   }

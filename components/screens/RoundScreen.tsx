@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { LOCATIONS } from "@/lib/locations";
+import { locationsForPack } from "@/lib/locations";
 import type { RoomView } from "@/lib/types";
 import { Background } from "../Background";
 import { LocationArt } from "../LocationArt";
@@ -26,6 +26,8 @@ export function RoundScreen({
   const [crossed, setCrossed] = useState<string[]>(() => loadCross(view));
   const [peek, setPeek] = useState(false);
   const remain = Math.max(0, (view.roundEndsAt ?? now) - now);
+  const locations = locationsForPack(view.packId);
+  const rows = Math.ceil(locations.length / 2);
 
   function toggle(id: string) {
     setCrossed((current) => {
@@ -71,9 +73,9 @@ export function RoundScreen({
         </div>
         <div
           className="grid grid-cols-2 grid-flow-col gap-x-5 pb-4"
-          style={{ gridTemplateRows: "repeat(10, auto)" }}
+          style={{ gridTemplateRows: `repeat(${rows}, auto)` }}
         >
-          {LOCATIONS.map((location) => {
+          {locations.map((location) => {
             const off = crossed.includes(location.id);
             return (
               <button
@@ -86,7 +88,7 @@ export function RoundScreen({
               >
                 <LocationArt id={location.id} size={22} muted={off} />
                 <span
-                  className={`truncate text-[14.5px] font-bold ${off ? "text-[#E7A99A] line-through decoration-2" : "text-[#1C1612]"}`}
+                  className={`min-w-0 text-[14.5px] font-bold leading-tight line-clamp-2 ${off ? "text-[#E7A99A] line-through decoration-2" : "text-[#1C1612]"}`}
                 >
                   {location.name}
                 </span>

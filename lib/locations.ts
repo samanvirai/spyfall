@@ -109,6 +109,192 @@ export const LOCATIONS: LocationDef[] = [
   },
 ];
 
+// New York pack. Hardcoded like Classic: no env vars, no remote list.
+// Order is column-major in the round grid, same as the classic pack.
+export const NEW_YORK: LocationDef[] = [
+  {
+    id: "central-park-boathouse",
+    name: "Central Park Boathouse",
+    roles: ["Rower", "Boat Attendant", "Park Ranger", "Tourist", "Picnic Guest", "Vendor", "Photographer", "Swan Boat Guide"],
+  },
+  {
+    id: "times-square",
+    name: "Times Square",
+    roles: ["Street Performer", "Tourist", "Billboard Tech", "TKTS Seller", "Costumed Character", "Hot Dog Vendor", "Police Officer", "Selfie Taker"],
+  },
+  {
+    id: "grand-central-terminal",
+    name: "Grand Central Terminal",
+    roles: ["Conductor", "Commuter", "Ticket Clerk", "Tourist", "Info Booth Agent", "Station Master", "Shoe Shiner", "Passenger"],
+  },
+  {
+    id: "the-met",
+    name: "The Met",
+    roles: ["Curator", "Guard", "Tourist", "Docent", "Gift Shop Clerk", "Art Student", "Photographer", "Coat Check"],
+  },
+  {
+    id: "moma",
+    name: "MoMA",
+    roles: ["Curator", "Guard", "Tourist", "Art Handler", "Gift Shop Clerk", "Art Student", "Café Server", "Membership Clerk"],
+  },
+  {
+    id: "statue-of-liberty-ferry",
+    name: "Statue of Liberty Ferry",
+    roles: ["Deckhand", "Tourist", "Captain", "Ticket Taker", "Souvenir Seller", "Park Ranger", "Photographer", "Snack Cashier"],
+  },
+  {
+    id: "brooklyn-bridge",
+    name: "Brooklyn Bridge",
+    roles: ["Cyclist", "Jogger", "Tourist", "Photographer", "Street Musician", "Vendor", "Painter", "Commuter"],
+  },
+  {
+    id: "coney-island-boardwalk",
+    name: "Coney Island Boardwalk",
+    roles: ["Ride Operator", "Hot Dog Vendor", "Lifeguard", "Tourist", "Photographer", "Arcade Attendant", "Beachgoer", "Ticket Seller"],
+  },
+  {
+    id: "yankee-stadium",
+    name: "Yankee Stadium",
+    roles: ["Player", "Umpire", "Hot Dog Vendor", "Fan", "Usher", "Groundskeeper", "Mascot", "Announcer"],
+  },
+  {
+    id: "madison-square-garden",
+    name: "Madison Square Garden",
+    roles: ["Player", "Referee", "Usher", "Fan", "Security Guard", "Concession Worker", "Performer", "Ice Crew"],
+  },
+  {
+    id: "broadway-theater",
+    name: "Broadway Theater",
+    roles: ["Actor", "Usher", "Director", "Audience Member", "Stagehand", "Ticket Taker", "Musician", "Costume Designer"],
+  },
+  {
+    id: "katzs-deli",
+    name: "Katz's Deli",
+    roles: ["Counter Cutter", "Server", "Tourist", "Regular", "Cashier", "Busser", "Sandwich Maker", "Ticket Holder"],
+  },
+  {
+    id: "corner-bodega",
+    name: "Corner Bodega",
+    roles: ["Cashier", "Owner", "Regular", "Delivery Cyclist", "Sandwich Maker", "Lottery Player", "Stock Clerk", "Night Clerk"],
+  },
+  {
+    id: "halal-cart",
+    name: "Halal Cart",
+    roles: ["Cart Cook", "Helper", "Hungry Commuter", "Regular", "Late-Night Customer", "Sauce Person", "Student", "Office Worker"],
+  },
+  {
+    id: "dollar-pizza-slice-shop",
+    name: "Dollar Pizza Slice Shop",
+    roles: ["Slice Server", "Cashier", "Regular", "Late-Night Customer", "Dough Maker", "Student", "Owner", "Counter Regular"],
+  },
+  {
+    id: "rooftop-bar",
+    name: "Rooftop Bar",
+    roles: ["Bartender", "Guest", "Bouncer", "Server", "DJ", "Host", "Photographer", "Tourist"],
+  },
+  {
+    id: "l-train",
+    name: "L Train",
+    roles: ["Conductor", "Commuter", "Performer", "Tourist", "Station Agent", "Busker", "Passenger", "Map Reader"],
+  },
+  {
+    id: "staten-island-ferry",
+    name: "Staten Island Ferry",
+    roles: ["Captain", "Deckhand", "Commuter", "Tourist", "Snack Seller", "Photographer", "Passenger", "Crew Member"],
+  },
+  {
+    id: "yellow-cab",
+    name: "Yellow Cab",
+    roles: ["Driver", "Passenger", "Tourist", "Front-seat Rider", "Off-duty Driver", "Airport Runner", "Hotel Guest", "Lost Rider"],
+  },
+  {
+    id: "the-high-line",
+    name: "The High Line",
+    roles: ["Walker", "Tourist", "Photographer", "Vendor", "Gardener", "Jogger", "Artist", "Local"],
+  },
+  {
+    id: "chelsea-market",
+    name: "Chelsea Market",
+    roles: ["Vendor", "Shopper", "Tourist", "Barista", "Baker", "Stall Cook", "Gift Clerk", "Regular"],
+  },
+  {
+    id: "smorgasburg",
+    name: "Smorgasburg",
+    roles: ["Vendor", "Food Blogger", "Tourist", "Line Waiter", "Chef", "Sampler", "Musician", "Picnic Guest"],
+  },
+  {
+    id: "washington-square-park",
+    name: "Washington Square Park",
+    roles: ["Chess Player", "Student", "Musician", "Tourist", "Dog Walker", "Street Performer", "Fountain Visitor", "Park Regular"],
+  },
+  {
+    id: "rockefeller-center-ice-rink",
+    name: "Rockefeller Center Ice Rink",
+    roles: ["Skater", "Tourist", "Rink Guard", "Skate Clerk", "Photographer", "Spectator", "Cocoa Vendor", "Beginner"],
+  },
+  {
+    id: "bryant-park-winter-village",
+    name: "Bryant Park Winter Village",
+    roles: ["Shopper", "Vendor", "Skater", "Tourist", "Cocoa Server", "Gift Seller", "Caroler", "Rink Attendant"],
+  },
+  {
+    id: "trader-joes-union-square",
+    name: "Trader Joe's Union Square",
+    roles: ["Cashier", "Shopper", "Sample Server", "Stock Clerk", "Crew Member", "Tourist", "Line Waiter", "Flower Clerk"],
+  },
+  {
+    id: "equinox",
+    name: "Equinox",
+    roles: ["Trainer", "Member", "Front Desk Clerk", "Yoga Teacher", "Spin Instructor", "Locker Attendant", "Juice Server", "New Member"],
+  },
+  {
+    id: "nyu-library",
+    name: "NYU Library",
+    roles: ["Librarian", "Student", "Researcher", "Security Guard", "Study Partner", "Shelver", "Professor", "Floor Monitor"],
+  },
+  {
+    id: "wall-street-trading-floor",
+    name: "Wall Street Trading Floor",
+    roles: ["Trader", "Analyst", "Runner", "Visitor", "Floor Broker", "Intern", "Security Guard", "Reporter"],
+  },
+  {
+    id: "studio-walk-up-apartment",
+    name: "Studio Walk-Up Apartment",
+    roles: ["Tenant", "Roommate", "Super", "Guest", "Neighbor", "Delivery Person", "Subletter", "Visiting Friend"],
+  },
+];
+
+export type PackId = "classic" | "new-york";
+
+export type PackDef = {
+  id: PackId;
+  name: string;
+  locations: LocationDef[];
+};
+
+export const PACKS: PackDef[] = [
+  { id: "classic", name: "Classic", locations: LOCATIONS },
+  { id: "new-york", name: "New York", locations: NEW_YORK },
+];
+
+export const DEFAULT_PACK_ID: PackId = "classic";
+
+export function packById(id: string | null | undefined): PackDef | undefined {
+  return PACKS.find((pack) => pack.id === id);
+}
+
+export function packOrClassic(id: string | null | undefined): PackDef {
+  return packById(id) ?? PACKS[0];
+}
+
+export function locationsForPack(id: string | null | undefined): LocationDef[] {
+  return packOrClassic(id).locations;
+}
+
 export function locationById(id: string): LocationDef | undefined {
-  return LOCATIONS.find((location) => location.id === id);
+  for (const pack of PACKS) {
+    const found = pack.locations.find((location) => location.id === id);
+    if (found) return found;
+  }
+  return undefined;
 }

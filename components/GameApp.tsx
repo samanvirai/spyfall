@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
+import type { PackId } from "@/lib/locations";
 import type { ClientAction, RoomView } from "@/lib/types";
 import { HomeScreen } from "./screens/HomeScreen";
 import { GuessScreen } from "./screens/GuessScreen";
@@ -254,6 +255,7 @@ export function GameApp() {
         onLeave={() => void act({ type: "leave" })}
         onTimer={(minutes) => void act({ type: "setTimer", minutes })}
         onSpies={(count) => void act({ type: "setSpies", count })}
+        onPack={(packId: PackId) => void act({ type: "setPack", packId })}
         onStart={() => void act({ type: "start" })}
         onCopy={flash}
       />
@@ -336,6 +338,7 @@ function RoundFlow({
   if (guessing && view.you.isSpy) {
     return (
       <GuessScreen
+        packId={view.packId}
         error={error}
         busy={busy}
         onBack={() => setGuessing(false)}

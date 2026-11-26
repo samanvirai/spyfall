@@ -1,3 +1,5 @@
+import type { PackId } from "./locations";
+
 export type Phase = "lobby" | "playing" | "voting" | "results";
 
 export type ResultReason =
@@ -37,6 +39,7 @@ export type Room = {
   colorCursor: number;
   timerMinutes: number;
   spyCount: number;
+  packId: PackId;
   roundId: number;
   roundEndsAt: number | null;
   voteForced: boolean;
@@ -76,6 +79,7 @@ export type RoomView = {
   roundId: number;
   timerMinutes: number;
   spyCount: number;
+  packId: PackId;
   youAreHost: boolean;
   players: PublicPlayer[];
   you: {
@@ -99,6 +103,7 @@ export type ClientAction =
   | { type: "leave" }
   | { type: "setTimer"; minutes: number }
   | { type: "setSpies"; count: number }
+  | { type: "setPack"; packId: string }
   | { type: "start" }
   | { type: "callVote" }
   | { type: "cancelVote" }

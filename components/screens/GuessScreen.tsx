@@ -1,24 +1,27 @@
 "use client";
 
 import { useState } from "react";
-import { LOCATIONS } from "@/lib/locations";
+import { locationsForPack, type PackId } from "@/lib/locations";
 import { Background } from "../Background";
 import { LocationArt } from "../LocationArt";
 import { PillButton } from "../ui";
 
 export function GuessScreen({
+  packId,
   error,
   busy,
   onBack,
   onLock,
 }: {
+  packId: PackId;
   error: string | null;
   busy: boolean;
   onBack: () => void;
   onLock: (locationId: string) => void;
 }) {
+  const locations = locationsForPack(packId);
   const [selected, setSelected] = useState<string | null>(null);
-  const choice = LOCATIONS.find((location) => location.id === selected);
+  const choice = locations.find((location) => location.id === selected);
 
   return (
     <div className="relative mx-auto flex h-dvh w-full max-w-[430px] flex-col overflow-hidden">
@@ -36,7 +39,7 @@ export function GuessScreen({
           Name it exactly. If you’re wrong, you lose.
         </p>
         <ul className="mt-4 space-y-2 pb-4">
-          {[...LOCATIONS].sort((a, b) => a.name.localeCompare(b.name)).map((location) => {
+          {[...locations].sort((a, b) => a.name.localeCompare(b.name)).map((location) => {
             const on = location.id === selected;
             return (
               <li key={location.id}>

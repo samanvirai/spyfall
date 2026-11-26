@@ -1,5 +1,5 @@
 import { CODE_ALPHABET, DEFAULT_TIMER, MAX_PLAYERS, MAX_TIMER, MIN_PLAYERS, MIN_TIMER } from "./constants";
-import { LOCATIONS, locationById } from "./locations";
+import { DEFAULT_PACK_ID, locationsForPack, packById, packOrClassic } from "./locations";
 import type { ClientAction, Phase, Player, PublicPlayer, Result, ResultView, Room, RoomView } from "./types";
 
 export { CODE_ALPHABET, DEFAULT_TIMER, MAX_PLAYERS, MAX_TIMER, MIN_PLAYERS, MIN_TIMER };
@@ -113,6 +113,7 @@ export function blankRoom(playerId: string, name: string, now: number): Room {
     colorCursor: 1,
     timerMinutes: DEFAULT_TIMER,
     spyCount: 1,
+    packId: DEFAULT_PACK_ID,
     roundId: 0,
     roundEndsAt: null,
     voteForced: false,
@@ -214,7 +215,8 @@ export function startRound(room: Room, playerId: string, now: number): Room {
   if (room.players.length - room.spyCount < 2) {
     throw new GameError(room.spyCount === 2 ? "Two spies needs at least 4 players" : "Need at least 3 players");
   }
-  const location = LOCATIONS[randomIndex(LOCATIONS.length)];
+  const pack = packOrClassic(room.packId);
+  const location = pack.locations[randomIndex(pack.locations.length)];
   const chosen = new Set(shuffle(room.players).slice(0, room.spyCount).map((player) => player.id));
   const roles = shuffle(location.roles);
   let roleIndex = 0;
@@ -308,6 +310,14 @@ export function applyAction(room: Room, playerId: string, action: ClientAction, 
       if (action.count === live.spyCount) return live;
       return { ...live, version: live.version + 1, spyCount: action.count };
     }
+    case "setPack": {
+      hostOnly(live, playerId);
+      lobbyOnly(live);
+      const pack = packById(action.packId);
+      if (!pack) throw new GameError("Unknown location pack");
+      if (pack.id === packOrClassic(live.packId).id) return live;
+      return { ...live, version: live.version + 1, packId: pack.id };
+    }
     case "start":
       return startRound(live, playerId, now);
     case "callVote": {
@@ -346,7 +356,7 @@ export function applyAction(room: Room, playerId: string, action: ClientAction, 
       const player = requirePlayer(live, playerId);
       if (live.phase !== "playing") throw new GameError("You can only guess during the round");
       if (!player.isSpy) throw new GameError("Only the spy can guess the location", 403);
-      const location = locationById(action.locationId);
+      const location = locationsForPack(live.packId).find((entry) => entry.id === action.locationId);
       if (!location) throw new GameError("Unknown location");
       const correct = location.id === live.locationId;
       return finish(live, {
@@ -442,6 +452,7 @@ export function toView(room: Room, playerId: string, now: number): RoomView {
     roundId: room.roundId,
     timerMinutes: room.timerMinutes,
     spyCount: room.spyCount,
+    packId: packOrClassic(room.packId).id,
     youAreHost: you.isHost,
     players: room.players.map((player) => toPublic(player, playerId)),
     you: {

@@ -41,7 +41,7 @@ export function RoleCard({
         <LocationArt id={view.you.locationId ?? "beach"} size={120} />
         <div>
           <p className="text-[12px] font-extrabold tracking-[0.18em] text-[#FF5A36]">THE LOCATION</p>
-          <h2 className="mt-1 text-[48px] font-black leading-none tracking-[-0.04em] text-[#1C1612]">
+          <h2 className={`mt-1 text-balance font-black tracking-[-0.04em] text-[#1C1612] ${locationTitleClass(view.you.locationName ?? "")}`}>
             {view.you.locationName}
           </h2>
           <p className="mt-2 text-[18px] font-semibold text-[#6A5F56]">
@@ -52,6 +52,12 @@ export function RoleCard({
       </div>
     </div>
   );
+}
+
+function locationTitleClass(name: string): string {
+  if (name.length >= 24) return "text-[30px] leading-[0.98]";
+  if (name.length >= 16) return "text-[36px] leading-[0.98]";
+  return "text-[48px] leading-none";
 }
 
 export function FaceDownCard() {
