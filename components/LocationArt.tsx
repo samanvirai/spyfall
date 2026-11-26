@@ -438,6 +438,7 @@ function Icon({ id }: { id: string }) {
           <path d="M24 24c2 2 2 4 0 6" stroke="#2EBF9A" strokeWidth="1.6" fill="none" />
         </>
       );
+    case "tjs-equinox":
     case "equinox":
       return (
         <>
@@ -470,6 +471,168 @@ function Icon({ id }: { id: string }) {
           <path d="M20 14h6v6h-6zM30 14h6v6h-6zM20 24h6v6h-6zM30 24h6v6h-6z" fill="#FFF6EF" />
           <path d="M8 40V28h8v12" fill="#E6B325" />
           <path d="M10 32h4M10 36h4" stroke="#8A5A2A" strokeWidth="1.6" />
+        </>
+      );
+    case "zero-bond":
+      return (
+        <>
+          <path d="M14 40V18h20v22z" fill="#1C1612" />
+          <path d="M20 40V28h8v12" fill="#E6B325" />
+          <path d="M18 14c6 6 12 2 16-2" stroke="#FF5A36" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+          <circle cx="34" cy="12" r="2.5" fill="#F6C445" />
+        </>
+      );
+    case "casa-cipriani":
+      return (
+        <>
+          <path d="M8 40V20l16-10 16 10v20z" fill="#E6B325" />
+          <path d="M18 40V26h12v14" fill="#FFF6EF" />
+          <path d="M14 22h4v8h-4zM30 22h4v8h-4z" fill="#3A7BD5" />
+          <circle cx="24" cy="16" r="2" fill="#FF5A36" />
+        </>
+      );
+    case "the-ned":
+      return (
+        <>
+          <path d="M8 40V16h32v24z" fill="#5146C8" />
+          <path d="M8 16h32v6H8z" fill="#E6B325" />
+          <path d="M14 26h6v6h-6zM22 26h6v6h-6zM30 26h6v6h-6z" fill="#E4DCFB" />
+          <path d="M20 36h8v4h-8z" fill="#F6C445" />
+        </>
+      );
+    case "chez-margaux":
+      return (
+        <>
+          <path d="M24 8c6 8 8 12 8 16a8 8 0 0 1-16 0c0-4 2-8 8-16z" fill="#7C6AE8" />
+          <path d="M24 22v16" stroke="#E6B325" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M16 40h16" stroke="#E6B325" strokeWidth="2.4" strokeLinecap="round" />
+        </>
+      );
+    case "anagram":
+      return (
+        <>
+          <path d="M16 10h16l-2 14c-1 6-4 8-6 8s-5-2-6-8z" fill="#FF5A36" />
+          <path d="M18 16h12" stroke="#F6C445" strokeWidth="2" />
+          <path d="M22 32h4v8h-4z" fill="#E6B325" />
+          <circle cx="30" cy="12" r="2" fill="#7AD7C2" />
+        </>
+      );
+    case "6-train":
+      return (
+        <>
+          <rect x="6" y="16" width="36" height="16" rx="5" fill="#2EBF9A" />
+          <rect x="12" y="20" width="10" height="6" rx="1" fill="#E4F1FF" />
+          <rect x="26" y="20" width="10" height="6" rx="1" fill="#E4F1FF" />
+          <circle cx="16" cy="34" r="2.5" fill="#1C1612" />
+          <circle cx="32" cy="34" r="2.5" fill="#1C1612" />
+          <path d="M6 40h36" stroke="#9A8E84" strokeWidth="2" />
+        </>
+      );
+    case "rubirosa":
+      return (
+        <>
+          <path d="M24 10 38 34H10z" fill="#F6C445" />
+          <path d="M24 16 33 32H15z" fill="#FF5A36" />
+          <circle cx="22" cy="24" r="1.8" fill="#2EBF9A" />
+          <circle cx="26" cy="28" r="1.5" fill="#C2412D" />
+          <path d="M24 10v6" stroke="#E6B325" strokeWidth="2" strokeLinecap="round" />
+        </>
+      );
+    case "bond-st-sushi":
+      return (
+        <>
+          <ellipse cx="24" cy="26" rx="14" ry="8" fill="#FFF6EF" stroke="#1C1612" strokeWidth="2" />
+          <path d="M12 26c4-6 20-6 24 0" fill="#FF5A36" />
+          <rect x="22" y="14" width="4" height="10" rx="1" fill="#2EBF9A" />
+          <circle cx="18" cy="24" r="1.4" fill="#1C1612" />
+        </>
+      );
+    case "5th-ave-hotel":
+      return (
+        <>
+          <path d="M10 40V16h28v24z" fill="#FF5A36" />
+          <path d="M10 16h28l-4-6H14z" fill="#E6B325" />
+          <path d="M16 22h6v6h-6zM26 22h6v6h-6zM16 32h6v8h-6zM26 32h6v8h-6z" fill="#FFE4D8" />
+        </>
+      );
+    case "riviera-office":
+      return (
+        <>
+          <path d="M8 10h32v30H8z" fill="#7EB6F0" />
+          <path d="M8 10h32v6H8z" fill="#3A7BD5" />
+          <path d="M14 22h6v6h-6zM22 22h6v6h-6zM30 22h6v6h-6zM14 32h6v6h-6zM22 32h6v6h-6zM30 32h6v6h-6z" fill="#FFF6EF" />
+        </>
+      );
+    case "cote-steak":
+      return (
+        <>
+          <ellipse cx="24" cy="28" rx="14" ry="9" fill="#E85D4C" />
+          <ellipse cx="24" cy="28" rx="8" ry="4" fill="#FF8A5C" />
+          <path d="M12 18c4 2 8 2 12 0" stroke="#8A5A2A" strokeWidth="2" fill="none" strokeLinecap="round" />
+          <circle cx="34" cy="16" r="3" fill="#2EBF9A" />
+        </>
+      );
+    case "scalinatella":
+      return (
+        <>
+          <path d="M14 16c8 2 12 8 12 14H12c0-4 0-10 2-14z" fill="#F6C445" />
+          <path d="M22 18c6 4 8 8 8 14H20" fill="#FF5A36" />
+          <path d="M16 34h18" stroke="#E6B325" strokeWidth="3" strokeLinecap="round" />
+          <path d="M30 14c4 2 6 6 4 8" stroke="#2EBF9A" strokeWidth="2" fill="none" strokeLinecap="round" />
+        </>
+      );
+    case "philippe-chow":
+      return (
+        <>
+          <path d="M10 22h28v8c0 6-6 10-14 10S10 36 10 30z" fill="#FF5A36" />
+          <path d="M14 22c2-8 18-8 20 0" fill="none" stroke="#E6B325" strokeWidth="2.4" />
+          <path d="M18 18c2-4 10-4 12 0" stroke="#2EBF9A" strokeWidth="2" fill="none" />
+        </>
+      );
+    case "cafe-charmant":
+      return (
+        <>
+          <path d="M12 18h20v12a8 8 0 0 1-16 0V22h-2v-4z" fill="#FFF6EF" stroke="#1C1612" strokeWidth="2" />
+          <path d="M32 22h4a4 4 0 0 1 0 8h-4" fill="none" stroke="#1C1612" strokeWidth="2" />
+          <path d="M16 14c2 2 2 2 4 0s2-2 4 0 2 2 4 0" stroke="#FF5A36" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+        </>
+      );
+    case "dannys":
+      return (
+        <>
+          <path d="M8 24h32v6H8z" fill="#E6B325" />
+          <path d="M12 24c2-8 22-8 24 0" fill="#8A5A2A" />
+          <path d="M16 22c2-4 14-4 16 0" fill="#2EBF9A" />
+          <circle cx="24" cy="20" r="2" fill="#FF5A36" />
+          <path d="M14 30h20v4H14z" fill="#F6C445" />
+        </>
+      );
+    case "whole-foods":
+      return (
+        <>
+          <path d="M14 18h20l-2 20H16z" fill="#2EBF9A" />
+          <path d="M18 18c0-6 12-6 12 0" fill="none" stroke="#1AA88A" strokeWidth="2.4" />
+          <circle cx="24" cy="28" r="5" fill="#FF5A36" />
+          <path d="M24 25c2 1 2 3 0 4" stroke="#7AD7C2" strokeWidth="1.5" fill="none" />
+        </>
+      );
+    case "great-falls-house":
+      return (
+        <>
+          <path d="M6 24 24 8l18 16" fill="#E6B325" />
+          <path d="M12 24h24v16H12z" fill="#FF8A5C" />
+          <path d="M20 32h8v8h-8z" fill="#FFF6EF" />
+          <path d="M16 28h4v4h-4z" fill="#7EB6F0" />
+          <circle cx="34" cy="18" r="3" fill="#2EBF9A" />
+        </>
+      );
+    case "ambassadors-club":
+      return (
+        <>
+          <path d="M12 20h24v16H12z" fill="#FF5A36" />
+          <path d="M10 18h28v6H10z" fill="#E6B325" />
+          <path d="M16 28h4M24 28h8M16 32h16" stroke="#FFF6EF" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="24" cy="12" r="3" fill="#2EBF9A" />
         </>
       );
     default:

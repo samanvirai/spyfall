@@ -147,44 +147,50 @@ export function LobbyScreen({
                 <span className="font-extrabold">{view.timerMinutes} min</span>
               )}
             </SettingRow>
-            <SettingRow label="Locations">
+            <div className="border-b border-[#F3EBE3] px-4 py-2.5">
               {view.youAreHost ? (
-                <div
-                  className="flex rounded-full bg-[#F6F1EC] p-1"
-                  role="group"
-                  aria-label="Location pack"
-                  data-testid="pack-picker"
-                >
-                  {PACKS.map((option) => {
-                    const selected = option.id === pack.id;
-                    return (
-                      <button
-                        key={option.id}
-                        type="button"
-                        data-testid={`pack-${option.id}`}
-                        aria-pressed={selected}
-                        disabled={busy}
-                        onClick={() => {
-                          if (!selected) onPack(option.id);
-                        }}
-                        className={`h-8 rounded-full px-2.5 text-[13px] font-extrabold ${
-                          selected ? "bg-[#D7F6E8] text-[#14966A]" : "text-[#9A8E84]"
-                        }`}
-                      >
-                        {option.name}
-                      </button>
-                    );
-                  })}
-                </div>
+                <>
+                  <p className="mb-2 font-bold text-[#1C1612]">Locations</p>
+                  <div
+                    className="flex rounded-full bg-[#F6F1EC] p-1"
+                    role="group"
+                    aria-label="Location pack"
+                    data-testid="pack-picker"
+                  >
+                    {PACKS.map((option) => {
+                      const selected = option.id === pack.id;
+                      return (
+                        <button
+                          key={option.id}
+                          type="button"
+                          data-testid={`pack-${option.id}`}
+                          aria-pressed={selected}
+                          disabled={busy}
+                          onClick={() => {
+                            if (!selected) onPack(option.id);
+                          }}
+                          className={`h-9 min-w-0 flex-1 rounded-full px-1 text-center text-[13px] font-extrabold whitespace-nowrap ${
+                            selected ? "bg-[#D7F6E8] text-[#14966A]" : "text-[#9A8E84]"
+                          }`}
+                        >
+                          {option.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
               ) : (
-                <span
-                  className="rounded-full bg-[#D7F6E8] px-3 py-1 text-[14px] font-extrabold text-[#14966A]"
-                  data-testid="pack-value"
-                >
-                  {pack.name}
-                </span>
+                <div className="flex min-h-[36px] items-center justify-between gap-3">
+                  <span className="font-bold text-[#1C1612]">Locations</span>
+                  <span
+                    className="rounded-full bg-[#D7F6E8] px-3 py-1 text-[14px] font-extrabold text-[#14966A]"
+                    data-testid="pack-value"
+                  >
+                    {pack.name}
+                  </span>
+                </div>
               )}
-            </SettingRow>
+            </div>
             <SettingRow label="Spies">
               {view.youAreHost ? (
                 <Stepper

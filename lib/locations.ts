@@ -264,7 +264,106 @@ export const NEW_YORK: LocationDef[] = [
   },
 ];
 
-export type PackId = "classic" | "new-york";
+// TJ's NYC pack. Hardcoded like the others: no env vars, no remote list.
+export const TJS_NYC: LocationDef[] = [
+  {
+    id: "zero-bond",
+    name: "Zero Bond",
+    roles: ["Member", "Host", "Bartender", "Door Host", "DJ", "Guest", "Server", "Coat Check"],
+  },
+  {
+    id: "casa-cipriani",
+    name: "Casa Cipriani",
+    roles: ["Member", "Concierge", "Bartender", "Guest", "Server", "Doorman", "Sommelier", "Chef"],
+  },
+  {
+    id: "the-ned",
+    name: "The Ned",
+    roles: ["Member", "Receptionist", "Bartender", "Guest", "Server", "Doorman", "DJ", "Concierge"],
+  },
+  {
+    id: "chez-margaux",
+    name: "Chez Margaux",
+    roles: ["Chef", "Server", "Host", "Sommelier", "Diner", "Pastry Chef", "Bartender", "Regular"],
+  },
+  {
+    id: "anagram",
+    name: "Anagram",
+    roles: ["Bartender", "Guest", "Host", "Server", "DJ", "Bouncer", "Regular", "Barback"],
+  },
+  {
+    id: "6-train",
+    name: "6 Train",
+    roles: ["Conductor", "Commuter", "Performer", "Tourist", "Station Agent", "Passenger", "Busker", "Map Reader"],
+  },
+  {
+    id: "rubirosa",
+    name: "Rubirosa",
+    roles: ["Pizza Maker", "Server", "Host", "Diner", "Cashier", "Busser", "Regular", "Bartender"],
+  },
+  {
+    id: "bond-st-sushi",
+    name: "Bond St Sushi",
+    roles: ["Sushi Chef", "Server", "Host", "Diner", "Itamae", "Busser", "Regular", "Sommelier"],
+  },
+  {
+    id: "5th-ave-hotel",
+    name: "5th Ave Hotel",
+    roles: ["Manager", "Receptionist", "Guest", "Housekeeper", "Concierge", "Bellhop", "Bartender", "Doorman"],
+  },
+  {
+    id: "tjs-equinox",
+    name: "Equinox",
+    roles: ["Trainer", "Member", "Front Desk Clerk", "Pilates Teacher", "Spin Instructor", "Locker Attendant", "Smoothie Server", "Guest Pass"],
+  },
+  {
+    id: "riviera-office",
+    name: "Riviera Office",
+    roles: ["Founder", "Assistant", "Engineer", "Designer", "Intern", "Office Manager", "Client", "Recruiter"],
+  },
+  {
+    id: "cote-steak",
+    name: "Cote Steak",
+    roles: ["Grill Chef", "Server", "Host", "Diner", "Sommelier", "Butcher", "Bartender", "Regular"],
+  },
+  {
+    id: "scalinatella",
+    name: "Scalinatella",
+    roles: ["Chef", "Server", "Host", "Sommelier", "Diner", "Pasta Cook", "Bartender", "Regular"],
+  },
+  {
+    id: "philippe-chow",
+    name: "Philippe Chow",
+    roles: ["Chef", "Server", "Host", "Diner", "Wok Cook", "Bartender", "Busser", "Regular"],
+  },
+  {
+    id: "cafe-charmant",
+    name: "Cafe Charmant",
+    roles: ["Chef", "Server", "Host", "Sommelier", "Diner", "Pastry Chef", "Bartender", "Regular"],
+  },
+  {
+    id: "dannys",
+    name: "Danny's",
+    roles: ["Chef", "Server", "Host", "Line Cook", "Diner", "Bartender", "Busser", "Regular"],
+  },
+  {
+    id: "whole-foods",
+    name: "Whole Foods",
+    roles: ["Cashier", "Shopper", "Stocker", "Butcher", "Baker", "Sample Server", "Team Member", "Produce Clerk"],
+  },
+  {
+    id: "great-falls-house",
+    name: "Great Falls House",
+    roles: ["Parent", "Kid", "Grandparent", "Guest", "Sibling", "Neighbor", "Host", "Cousin"],
+  },
+  {
+    id: "ambassadors-club",
+    name: "Ambassadors Club",
+    roles: ["Chef", "Server", "Host", "Diner", "Tandoor Cook", "Bartender", "Busser", "Regular"],
+  },
+];
+
+export type PackId = "classic" | "new-york" | "tjs-nyc";
 
 export type PackDef = {
   id: PackId;
@@ -275,6 +374,7 @@ export type PackDef = {
 export const PACKS: PackDef[] = [
   { id: "classic", name: "Classic", locations: LOCATIONS },
   { id: "new-york", name: "New York", locations: NEW_YORK },
+  { id: "tjs-nyc", name: "TJ's NYC", locations: TJS_NYC },
 ];
 
 export const DEFAULT_PACK_ID: PackId = "classic";

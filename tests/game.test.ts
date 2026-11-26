@@ -8,7 +8,7 @@ import {
   makeCode,
   toView,
 } from "../lib/game";
-import { LOCATIONS, NEW_YORK, locationsForPack } from "../lib/locations";
+import { LOCATIONS, NEW_YORK, PACKS, TJS_NYC, locationsForPack } from "../lib/locations";
 import { createRoomRecord, getRoom, resetMemoryStore, updateRoom } from "../lib/store";
 import type { Room, RoomView } from "../lib/types";
 
@@ -80,12 +80,61 @@ describe("rooms", () => {
       ],
     );
     const ids = new Set<string>();
-    for (const location of [...LOCATIONS, ...NEW_YORK]) {
-      assert.equal(ids.has(location.id), false);
+    for (const location of PACKS.flatMap((pack) => pack.locations)) {
+      assert.equal(ids.has(location.id), false, location.id);
       ids.add(location.id);
       assert.ok(location.roles.length >= 4);
       assert.ok(location.roles.every((role) => role.trim().length > 0));
     }
+  });
+
+  it("keeps TJ's NYC hardcoded, and the host can deal from it", () => {
+    assert.deepEqual(
+      TJS_NYC.map((location) => location.name),
+      [
+        "Zero Bond",
+        "Casa Cipriani",
+        "The Ned",
+        "Chez Margaux",
+        "Anagram",
+        "6 Train",
+        "Rubirosa",
+        "Bond St Sushi",
+        "5th Ave Hotel",
+        "Equinox",
+        "Riviera Office",
+        "Cote Steak",
+        "Scalinatella",
+        "Philippe Chow",
+        "Cafe Charmant",
+        "Danny's",
+        "Whole Foods",
+        "Great Falls House",
+        "Ambassadors Club",
+      ],
+    );
+    assert.equal(TJS_NYC.some((location) => location.name.includes("(")), false);
+    assert.equal(PACKS.map((pack) => pack.name).join(","), "Classic,New York,TJ's NYC");
+
+    const made = syncRoom(["Sam", "Cyrus", "Alex"]);
+    assert.equal(toView(made.room, made.ids[2], NOW).packId, "classic");
+    let room = applyAction(made.room, made.ids[0], { type: "setPack", packId: "tjs-nyc" }, NOW) as Room;
+    assert.equal(toView(room, made.ids[1], NOW).packId, "tjs-nyc");
+    assert.throws(() => applyAction(room, made.ids[2], { type: "setPack", packId: "classic" }, NOW));
+    room = applyAction(room, made.ids[0], { type: "start" }, NOW) as Room;
+    const dealt = TJS_NYC.find((location) => location.id === room.locationId);
+    assert.ok(dealt);
+    assert.equal(LOCATIONS.some((location) => location.id === room.locationId), false);
+    assert.equal(NEW_YORK.some((location) => location.id === room.locationId), false);
+    const innocent = room.players.find((player) => !player.isSpy)!;
+    assert.ok(dealt!.roles.includes(innocent.role!));
+    const spy = room.players.find((player) => player.isSpy)!;
+    assert.throws(() => applyAction(room, spy.id, { type: "guess", locationId: "equinox" }, NOW));
+    const named = applyAction(room, spy.id, { type: "guess", locationId: dealt!.id }, NOW) as Room;
+    assert.equal(named.result?.reason, "spy_guess_correct");
+    assert.equal(named.result?.guessLocationName, dealt!.name);
+    const again = applyAction(named, made.ids[0], { type: "playAgain" }, NOW) as Room;
+    assert.equal(again.packId, "tjs-nyc");
   });
 
   it("lets the host pick New York, then deals and guesses only that pack", () => {
